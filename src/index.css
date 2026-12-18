@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f2f5f6;
+  --bg-surface: #ffffff;
+  --bg-tag: #e8eef1;
+  --border-line: #d6dfe4;
+  --text-ink: #182228;
+  --text-muted: #52626b;
+  --accent-fjord: #4b7282;
+  --accent-driftwood: #8e7b6b;
+}
+
+html.dark {
+  --bg-canvas: #101417;
+  --bg-surface: #161c20;
+  --bg-tag: #1c2429;
+  --border-line: #253038;
+  --text-ink: #e5ecef;
+  --text-muted: #9aa9b2;
+  --accent-fjord: #7fa3b0;
+  --accent-driftwood: #b8a99a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.25rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-fjord);
+    outline-offset: 2px;
+  }
+}
+
+/* Barely perceptible engineering notebook texture */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(37, 48, 56, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 48, 56, 0.14) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+html:not(.dark) .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(214, 223, 228, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 223, 228, 0.35) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Print styles for dedicated Resume section */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #182228 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.45 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-resume {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #182228 !important;
+    max-width: 100% !important;
+  }
+
+  .print-only-resume * {
+    color: #182228 !important;
+    border-color: #d6dfe4 !important;
+    background: transparent !important;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+}

@@ -1,0 +1,148 @@
+import { ArrowUpRight, ExternalLink, Github, Layers } from 'lucide-react';
+import { BONUS_PROJECT, FLAGSHIP_PROJECTS, type ProjectItem } from '../data/projects';
+
+interface ProjectsSectionProps {
+  onSelectProject: (project: ProjectItem) => void;
+}
+
+export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
+  return (
+    <section id="projects" className="no-print scroll-mt-20 border-b border-line py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-fjord">
+              01 // Flagship Engineering
+            </p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              Case Studies &amp; Production Systems
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed text-muted sm:text-right">
+            Select a card to inspect architecture, endpoints, and implementation notes.
+          </p>
+        </div>
+
+        {/* Flagship 3-column grid */}
+        <div className="grid gap-6 lg:grid-cols-3">
+          {FLAGSHIP_PROJECTS.map((project) => (
+            <article
+              key={project.id}
+              className="flex h-full flex-col justify-between rounded-xl border border-line bg-surface p-6 transition-colors hover:border-fjord/70"
+            >
+              <div>
+                <div className="mb-4 flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-medium text-fjord">
+                    {project.badge}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-driftwood">
+                    <span className="h-1.5 w-1.5 rounded-full bg-driftwood" />
+                    {project.statusLabel}
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-bold text-ink">{project.title}</h3>
+                <p className="mt-1 text-xs font-medium text-muted">{project.subtitle}</p>
+
+                <p className="mt-3.5 text-sm leading-relaxed text-muted">{project.summary}</p>
+
+                <ul className="mt-4 space-y-2 text-xs leading-relaxed text-muted">
+                  {project.highlights.slice(0, 2).map((hl) => (
+                    <li key={hl} className="flex items-start gap-2">
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-fjord" />
+                      <span>{hl}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {project.techStack.slice(0, 6).map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded border border-line bg-tag px-2 py-0.5 font-mono text-[11px] text-ink/90"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                  {project.techStack.length > 6 && (
+                    <span className="rounded border border-line bg-tag px-2 py-0.5 font-mono text-[11px] text-muted">
+                      +{project.techStack.length - 6}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="mt-6 flex items-center justify-between gap-3 border-t border-line pt-4">
+                <button
+                  type="button"
+                  onClick={() => onSelectProject(project)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted underline decoration-line underline-offset-4 transition-colors hover:text-fjord hover:decoration-fjord"
+                >
+                  <Layers className="h-3.5 w-3.5" />
+                  Inspect Case Study
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-muted underline decoration-line underline-offset-4 transition-colors hover:text-driftwood hover:decoration-driftwood"
+                >
+                  <Github className="h-3 w-3" />
+                  {project.githubLabel}
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Bonus Project Card: MoodTune */}
+        <div className="mt-6 rounded-xl border border-line bg-surface p-6">
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-driftwood">
+                  <span className="h-1.5 w-1.5 rounded-full bg-driftwood" />
+                  {BONUS_PROJECT.badge}
+                </span>
+                <h3 className="text-lg font-bold text-ink">{BONUS_PROJECT.title}</h3>
+              </div>
+              <p className="max-w-2xl text-sm leading-relaxed text-muted">
+                {BONUS_PROJECT.summary}
+              </p>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {BONUS_PROJECT.techStack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded border border-line bg-tag px-2 py-0.5 font-mono text-[11px] text-ink/90"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-3">
+              <a
+                href={BONUS_PROJECT.liveDemoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-fjord bg-surface px-4 py-2 text-xs font-semibold text-fjord transition-colors hover:bg-fjord hover:text-canvas"
+              >
+                Open Live Demo
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <p className="mt-4 font-mono text-xs text-muted">
+          Note: Flagship GitHub links currently point to{' '}
+          <span className="text-ink">github.com/Adithya-76</span>; individual repository URLs can be swapped anytime in{' '}
+          <code className="text-fjord">src/data/projects.ts</code>.
+        </p>
+      </div>
+    </section>
+  );
+}
