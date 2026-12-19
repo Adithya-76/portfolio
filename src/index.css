@@ -3,25 +3,44 @@
 @tailwind utilities;
 
 :root {
-  --bg-canvas: #f2f5f6;
+  --bg-base: #f7f8f5;
   --bg-surface: #ffffff;
-  --bg-tag: #e8eef1;
-  --border-line: #d6dfe4;
-  --text-ink: #182228;
-  --text-muted: #52626b;
-  --accent-fjord: #4b7282;
-  --accent-driftwood: #8e7b6b;
+  --bg-tag: #eef1f4;
+  --border: #dce1e6;
+  --text-primary: #111418;
+  --text-secondary: #4b5563;
+  --accent-primary: #0f766e;
+  --accent-primary-text: #ffffff;
+  --accent-warm: #b45309;
+  --accent-ai: #6d28d9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --bg-base: #0b0d10;
+    --bg-surface: #13171c;
+    --bg-tag: #1a2028;
+    --border: #222a33;
+    --text-primary: #e6e9ed;
+    --text-secondary: #9ca6b2;
+    --accent-primary: #2dd4bf;
+    --accent-primary-text: #0b0d10;
+    --accent-warm: #f5b45b;
+    --accent-ai: #a78bfa;
+  }
 }
 
 html.dark {
-  --bg-canvas: #101417;
-  --bg-surface: #161c20;
-  --bg-tag: #1c2429;
-  --border-line: #253038;
-  --text-ink: #e5ecef;
-  --text-muted: #9aa9b2;
-  --accent-fjord: #7fa3b0;
-  --accent-driftwood: #b8a99a;
+  --bg-base: #0b0d10;
+  --bg-surface: #13171c;
+  --bg-tag: #1a2028;
+  --border: #222a33;
+  --text-primary: #e6e9ed;
+  --text-secondary: #9ca6b2;
+  --accent-primary: #2dd4bf;
+  --accent-primary-text: #0b0d10;
+  --accent-warm: #f5b45b;
+  --accent-ai: #a78bfa;
 }
 
 @layer base {
@@ -31,7 +50,7 @@ html.dark {
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-fjord);
+    outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
   }
 }
@@ -39,15 +58,15 @@ html.dark {
 /* Barely perceptible engineering notebook texture */
 .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(37, 48, 56, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 48, 56, 0.14) 1px, transparent 1px);
+    linear-gradient(to right, rgba(34, 42, 51, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 42, 51, 0.25) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 html:not(.dark) .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(214, 223, 228, 0.35) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(214, 223, 228, 0.35) 1px, transparent 1px);
+    linear-gradient(to right, rgba(220, 225, 230, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(220, 225, 230, 0.45) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -61,7 +80,7 @@ html:not(.dark) .bg-grid-pattern {
   html,
   body {
     background: #ffffff !important;
-    color: #182228 !important;
+    color: #111418 !important;
     font-size: 10.5pt !important;
     line-height: 1.45 !important;
   }
@@ -77,13 +96,13 @@ html:not(.dark) .bg-grid-pattern {
     border: none !important;
     box-shadow: none !important;
     background: #ffffff !important;
-    color: #182228 !important;
+    color: #111418 !important;
     max-width: 100% !important;
   }
 
   .print-only-resume * {
-    color: #182228 !important;
-    border-color: #d6dfe4 !important;
+    color: #111418 !important;
+    border-color: #dce1e6 !important;
     background: transparent !important;
   }
 

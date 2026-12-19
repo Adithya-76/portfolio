@@ -13,7 +13,7 @@
       content="Adithya Tanam, Java Full-Stack Developer, Spring Boot, FastAPI, Local RAG, Ollama, XGBoost, React, TypeScript, IARE Hyderabad, Software Engineering Intern"
     />
     <meta name="author" content="Adithya Tanam" />
-    <meta name="theme-color" content="#101417" />
+    <meta name="theme-color" content="#0B0D10" />
 
     <!-- OpenGraph -->
     <meta property="og:title" content="Adithya Tanam — CSE (AI & ML) & Java Full-Stack Engineer" />
@@ -36,7 +36,7 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101417'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23253038' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%237FA3B0'%3EAT.%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D10'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23222A33' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%232DD4BF'%3EAT.%3C/text%3E%3C/svg%3E"
     />
 
     <!-- Fonts: Plus Jakarta Sans + JetBrains Mono -->
@@ -52,16 +52,19 @@
       (function () {
         try {
           var saved = localStorage.getItem('at-theme');
-          if (saved === 'light') {
+          var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          if (saved === 'light' || (!saved && prefersLight)) {
             document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
           } else {
+            document.documentElement.classList.remove('light');
             document.documentElement.classList.add('dark');
           }
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="bg-canvas text-ink antialiased selection:bg-fjord/20 selection:text-ink">
+  <body class="bg-base text-primary antialiased selection:bg-accent-primary/20 selection:text-primary">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -65,6 +65,21 @@ export interface CertificationEntry {
   tag: string;
 }
 
+export function isAiTag(tag: string): boolean {
+  const lower = tag.toLowerCase();
+  return (
+    lower.includes('ollama') ||
+    lower.includes('rag') ||
+    lower.includes('xgboost') ||
+    lower.includes('tf-idf') ||
+    lower.includes('qwen') ||
+    lower.includes('deepseek') ||
+    lower.includes('llm') ||
+    lower.includes('face-api') ||
+    lower === 'ml'
+  );
+}
+
 export const PROFILE = {
   brandMark: 'AT.',
   name: 'Adithya Tanam',

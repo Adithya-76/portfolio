@@ -22,25 +22,49 @@ export function App() {
     const root = document.documentElement;
     if (isDark) {
       root.classList.add('dark');
+      root.classList.remove('light');
     } else {
       root.classList.remove('dark');
+      root.classList.add('light');
     }
 
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', isDark ? '#101417' : '#F2F5F6');
-    }
-
-    try {
-      localStorage.setItem('at-theme', isDark ? 'dark' : 'light');
-    } catch {
-      // Ignore storage errors in restricted contexts
+      themeColorMeta.setAttribute('content', isDark ? '#0B0D10' : '#F7F8F5');
     }
   }, [isDark]);
 
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const handleChange = (e: MediaQueryListEvent) => {
+      try {
+        if (!localStorage.getItem('at-theme')) {
+          setIsDark(e.matches);
+        }
+      } catch {
+        setIsDark(e.matches);
+      }
+    };
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
+
+  const handleToggleTheme = () => {
+    setIsDark((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('at-theme', next ? 'dark' : 'light');
+      } catch {
+        // Ignore storage errors in restricted contexts
+      }
+      return next;
+    });
+  };
+
   return (
-    <div className="min-h-screen bg-canvas text-ink">
-      <Navbar isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
+    <div className="min-h-screen bg-base text-primary">
+      <Navbar isDark={isDark} onToggleTheme={handleToggleTheme} />
 
       <main>
         <Hero />
@@ -52,8 +76,8 @@ export function App() {
         <ContactSection />
       </main>
 
-      <footer className="no-print border-t border-line bg-canvas py-6">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 text-xs text-muted sm:flex-row">
+      <footer className="no-print border-t border-border bg-base py-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 text-xs text-secondary sm:flex-row">
           <p>
             © {new Date().getFullYear()} {PROFILE.name}. Built with React, TypeScript &amp; Tailwind CSS.
           </p>
