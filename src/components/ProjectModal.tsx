@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+﻿import { useEffect } from 'react';
 import { CheckCircle2, ExternalLink, Github, X } from 'lucide-react';
 import { isAiTag, type ProjectItem } from '../data/projects';
 import { PipelineDiagram } from './PipelineDiagram';

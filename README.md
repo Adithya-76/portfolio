@@ -1,6 +1,6 @@
 # Adithya Tanam — Developer Portfolio
 
-Production-grade, responsive developer portfolio for **Adithya Tanam** (3rd-year B.Tech CSE AI & ML student at IARE, Hyderabad; seeking Software Engineering internships and Java Full-Stack Developer roles).
+Responsive developer portfolio for **Adithya Tanam**, a B.Tech CSE (AI & ML) student seeking ML, AI and Python developer roles.
 
 ## Tech Stack
 - **Framework:** React 18 + TypeScript + Vite
@@ -13,6 +13,16 @@ All profile links, project case studies, skills, education, and certifications a
 - `src/data/projects.ts`
 
 You can swap individual GitHub repository URLs for **Sovereign Workbench**, **LexiScan**, and **DelivAI** anytime by updating `githubUrl` in `FLAGSHIP_PROJECTS`.
+
+## Keeping the portfolio in sync with the resume
+
+When you receive a new resume:
+
+1. Replace `public/resume.pdf` with the latest PDF.
+2. Update `PROFILE`, `EXPERIENCE`, `FLAGSHIP_PROJECTS`, `SKILL_GROUPS`, `EDUCATION_TIMELINE` and `CERTIFICATIONS` in `src/data/projects.ts` to match it.
+3. Review the architecture summaries and any text written directly in components or `index.html`.
+
+The PDF download uses the file in `public`. The site and printable, text and JSON resume views use the shared TypeScript data. PDF changes require updating that data as part of the same edit.
 
 ## Local Development
 ```bash

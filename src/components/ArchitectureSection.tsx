@@ -1,4 +1,4 @@
-import { Cpu, Lock, ShieldAlert } from 'lucide-react';
+﻿import { Cpu, Lock, ShieldAlert } from 'lucide-react';
 import { ARCHITECTURE_DEEP_DIVE, isAiTag } from '../data/projects';
 
 const ICONS = [Cpu, Lock, ShieldAlert];
@@ -9,13 +9,13 @@ export function ArchitectureSection() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-10">
           <p className="font-mono text-xs uppercase tracking-widest text-secondary">
-            02 // Architecture &amp; Local AI Deep-Dive
+            03 // Architecture &amp; Local AI Deep-Dive
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-primary sm:text-3xl">
             System Design Patterns Across Projects
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-secondary">
-            Contrasting air-gapped local RAG orchestration, enterprise Spring Boot RBAC security, and resilient tabular ML + LLM fallback pipelines.
+            Contrasting air-gapped local RAG orchestration, resilient tabular ML + LLM fallback pipelines, and backend NLP contract risk scoring.
           </p>
         </div>
 

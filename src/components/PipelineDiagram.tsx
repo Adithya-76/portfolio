@@ -1,4 +1,4 @@
-export function PipelineDiagram() {
+﻿export function PipelineDiagram() {
   return (
     <div className="rounded-lg border border-border bg-base p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">

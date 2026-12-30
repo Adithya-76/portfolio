@@ -1,4 +1,4 @@
-import { isAiTag, SKILL_GROUPS } from '../data/projects';
+﻿import { isAiTag, SKILL_GROUPS } from '../data/projects';
 
 export function SkillsSection() {
   return (
@@ -6,7 +6,7 @@ export function SkillsSection() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-10">
           <p className="font-mono text-xs uppercase tracking-widest text-secondary">
-            03 // Technical Skills Matrix
+            04 // Technical Skills Matrix
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-primary sm:text-3xl">
             Core Stack &amp; Engineering Foundations

@@ -1,4 +1,4 @@
-import { ArrowRight, FileText, Github, Linkedin, Terminal } from 'lucide-react';
+﻿import { ArrowRight, Download, Github, Linkedin, Mail, Terminal } from 'lucide-react';
 import { PROFILE } from '../data/projects';
 
 export function Hero() {
@@ -21,7 +21,7 @@ export function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="mb-3 font-mono text-xs uppercase tracking-widest text-secondary">
-              {PROFILE.location} • IARE B.Tech CSE (AI &amp; ML)
+              IARE B.Tech CSE (AI &amp; ML)
             </p>
             <h1 className="text-4xl font-extrabold tracking-tight text-primary sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
               {PROFILE.name}
@@ -29,8 +29,11 @@ export function Hero() {
             <h2 className="mt-3 text-xl font-semibold text-primary/90 sm:text-2xl">
               {PROFILE.headlineRole}
             </h2>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-secondary sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-primary/90 sm:text-lg">
               {PROFILE.subheadline}
+            </p>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-secondary">
+              {PROFILE.intro}
             </p>
 
             {/* CTAs & Social Icon Links */}
@@ -43,11 +46,12 @@ export function Hero() {
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
-                href="#resume"
+                href={PROFILE.resumePath}
+                download="Adithya_Tanam_Resume.pdf"
                 className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:border-accent-primary"
               >
-                <FileText className="h-4 w-4" />
-                Jump to Resume
+                <Download className="h-4 w-4" />
+                Resume
               </a>
 
               <span
@@ -74,6 +78,13 @@ export function Hero() {
                 >
                   <Linkedin className="h-4 w-4" />
                 </a>
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  aria-label="Email Adithya Tanam"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-secondary transition-colors hover:border-accent-primary hover:text-accent-primary"
+                >
+                  <Mail className="h-4 w-4" />
+                </a>
               </div>
             </div>
           </div>
@@ -94,19 +105,19 @@ export function Hero() {
               <dl className="font-mono text-xs">
                 <div className="flex items-baseline justify-between gap-4 border-b border-border/60 py-3">
                   <dt className="text-secondary">primary_tracks</dt>
-                  <dd className="text-right text-primary">Java Full-Stack &amp; Local AI</dd>
+                  <dd className="text-right text-primary">ML, RAG &amp; Python Systems</dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4 border-b border-border/60 py-3">
-                  <dt className="text-secondary">backend_core</dt>
-                  <dd className="text-right text-primary">Java 17 / Spring Boot / FastAPI</dd>
+                  <dt className="text-secondary">ml_nlp_stack</dt>
+                  <dd className="text-right text-primary">scikit-learn / XGBoost / NLTK</dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4 border-b border-border/60 py-3">
                   <dt className="text-secondary">ai_orchestration</dt>
-                  <dd className="text-right text-primary">Ollama / RAG / XGBoost</dd>
+                  <dd className="text-right text-primary">Ollama / RAG / FastAPI</dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4 border-b border-border/60 py-3">
                   <dt className="text-secondary">databases</dt>
-                  <dd className="text-right text-primary">PostgreSQL / SQLite / MySQL</dd>
+                  <dd className="text-right text-primary">SQLite / PostgreSQL / MySQL</dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4 py-3">
                   <dt className="text-secondary">current_degree</dt>

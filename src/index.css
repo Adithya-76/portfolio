@@ -1,46 +1,46 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg-base: #f7f8f5;
-  --bg-surface: #ffffff;
-  --bg-tag: #eef1f4;
-  --border: #dce1e6;
-  --text-primary: #111418;
-  --text-secondary: #4b5563;
-  --accent-primary: #0f766e;
+  --bg-base: #f6f4ef;
+  --bg-surface: #fffdf8;
+  --bg-tag: #eae7df;
+  --border: #d8d4c9;
+  --text-primary: #242720;
+  --text-secondary: #53574e;
+  --accent-primary: #48634c;
   --accent-primary-text: #ffffff;
-  --accent-warm: #b45309;
-  --accent-ai: #6d28d9;
+  --accent-warm: #925437;
+  --accent-ai: #4e6172;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
-    --bg-base: #0b0d10;
-    --bg-surface: #13171c;
-    --bg-tag: #1a2028;
-    --border: #222a33;
-    --text-primary: #e6e9ed;
-    --text-secondary: #9ca6b2;
-    --accent-primary: #2dd4bf;
-    --accent-primary-text: #0b0d10;
-    --accent-warm: #f5b45b;
-    --accent-ai: #a78bfa;
+    --bg-base: #181917;
+    --bg-surface: #22231f;
+    --bg-tag: #2b2d27;
+    --border: #393c34;
+    --text-primary: #e8e6df;
+    --text-secondary: #aaa99e;
+    --accent-primary: #a6b9a4;
+    --accent-primary-text: #181917;
+    --accent-warm: #d1a187;
+    --accent-ai: #a6b6c2;
   }
 }
 
 html.dark {
-  --bg-base: #0b0d10;
-  --bg-surface: #13171c;
-  --bg-tag: #1a2028;
-  --border: #222a33;
-  --text-primary: #e6e9ed;
-  --text-secondary: #9ca6b2;
-  --accent-primary: #2dd4bf;
-  --accent-primary-text: #0b0d10;
-  --accent-warm: #f5b45b;
-  --accent-ai: #a78bfa;
+  --bg-base: #181917;
+  --bg-surface: #22231f;
+  --bg-tag: #2b2d27;
+  --border: #393c34;
+  --text-primary: #e8e6df;
+  --text-secondary: #aaa99e;
+  --accent-primary: #a6b9a4;
+  --accent-primary-text: #181917;
+  --accent-warm: #d1a187;
+  --accent-ai: #a6b6c2;
 }
 
 @layer base {
@@ -58,15 +58,15 @@ html.dark {
 /* Barely perceptible engineering notebook texture */
 .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(34, 42, 51, 0.25) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 42, 51, 0.25) 1px, transparent 1px);
+    linear-gradient(to right, rgba(170, 169, 158, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(170, 169, 158, 0.055) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 html:not(.dark) .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(220, 225, 230, 0.45) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(220, 225, 230, 0.45) 1px, transparent 1px);
+    linear-gradient(to right, rgba(83, 87, 78, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(83, 87, 78, 0.08) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 

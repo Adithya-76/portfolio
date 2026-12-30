@@ -1,5 +1,5 @@
-import { ArrowUpRight, ExternalLink, Github, Layers } from 'lucide-react';
-import { BONUS_PROJECT, FLAGSHIP_PROJECTS, isAiTag, type ProjectItem } from '../data/projects';
+﻿import { ArrowUpRight, ExternalLink, Github, Layers } from 'lucide-react';
+import { FLAGSHIP_PROJECTS, isAiTag, OTHER_WORK, type ProjectItem } from '../data/projects';
 
 interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem) => void;
@@ -12,7 +12,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-secondary">
-              01 // Flagship Engineering
+              02 // Flagship Engineering
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-primary sm:text-3xl">
               Case Studies &amp; Production Systems
@@ -101,47 +101,55 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           ))}
         </div>
 
-        {/* Bonus Project Card: MoodTune */}
-        <div className="mt-6 rounded-xl border border-border bg-surface p-6">
-          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
-            <div className="space-y-2.5">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-accent-warm">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent-warm" />
-                  {BONUS_PROJECT.badge}
-                </span>
-                <h3 className="text-lg font-bold text-primary">{BONUS_PROJECT.title}</h3>
-              </div>
-              <p className="max-w-2xl text-sm leading-relaxed text-secondary">
-                {BONUS_PROJECT.summary}
-              </p>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {BONUS_PROJECT.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className={`rounded border bg-tag px-2 py-0.5 font-mono text-[11px] ${
-                      isAiTag(tech)
-                        ? 'border-accent-ai/40 text-accent-ai'
-                        : 'border-border text-primary/90'
-                    }`}
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex shrink-0 items-center gap-3">
-              <a
-                href={BONUS_PROJECT.liveDemoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-accent-primary bg-surface px-4 py-2 text-xs font-semibold text-accent-primary transition-colors hover:bg-accent-primary hover:text-accent-primary-text"
+        {/* Other Work: Cloud-Chat & MoodTune */}
+        <div className="mt-8">
+          <p className="mb-3 font-mono text-xs uppercase tracking-widest text-secondary">
+            Other Work
+          </p>
+          <div className="grid gap-4 md:grid-cols-2">
+            {OTHER_WORK.map((item) => (
+              <div
+                key={item.id}
+                className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-surface p-5"
               >
-                Open Live Demo
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            </div>
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-base font-bold text-primary">{item.title}</h3>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-accent-warm">
+                      <span className="h-1.5 w-1.5 rounded-full bg-accent-warm" />
+                      {item.badge}
+                    </span>
+                  </div>
+                  <p className="text-xs leading-relaxed text-secondary">{item.summary}</p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {item.techStack.map((tech) => (
+                      <span
+                        key={tech}
+                        className={`rounded border bg-tag px-2 py-0.5 font-mono text-[11px] ${
+                          isAiTag(tech)
+                            ? 'border-accent-ai/40 text-accent-ai'
+                            : 'border-border text-primary/90'
+                        }`}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <a
+                    href={item.liveDemoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-accent-primary bg-surface px-3.5 py-1.5 text-xs font-semibold text-accent-primary transition-colors hover:bg-accent-primary hover:text-accent-primary-text"
+                  >
+                    {item.linkLabel}
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { PROFILE } from '../data/projects';
 
@@ -8,6 +8,7 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
+  { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
   { label: 'Architecture', href: '#architecture' },
   { label: 'Skills', href: '#skills' },

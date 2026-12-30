@@ -1,12 +1,13 @@
-/**
- * Centralized Portfolio & Project Configuration
- * -------------------------------------------
- * All profile links, project metadata, architectural deep-dives, skills,
- * education, and certifications live here.
- *
- * NOTE: Individual project GitHub repository URLs can be swapped in anytime
- * by updating the `githubUrl` field on any entry in `FLAGSHIP_PROJECTS`.
- */
+export interface ExperienceItem {
+  role: string;
+  company: string;
+  period: string;
+  badge: string;
+  highlights: {
+    title: string;
+    detail: string;
+  }[];
+}
 
 export interface ProjectItem {
   id: string;
@@ -25,14 +26,14 @@ export interface ProjectItem {
   hasPipelineDiagram?: boolean;
 }
 
-export interface BonusProject {
+export interface OtherWorkItem {
   id: string;
   title: string;
   badge: string;
   summary: string;
   techStack: string[];
   liveDemoUrl: string;
-  githubUrl: string;
+  linkLabel: string;
 }
 
 export interface ArchitectureComparison {
@@ -62,6 +63,7 @@ export interface EducationEntry {
 export interface CertificationEntry {
   name: string;
   issuer: string;
+  period?: string;
   tag: string;
 }
 
@@ -70,12 +72,20 @@ export function isAiTag(tag: string): boolean {
   return (
     lower.includes('ollama') ||
     lower.includes('rag') ||
+    lower.includes('retrieval-augmented') ||
     lower.includes('xgboost') ||
+    lower.includes('scikit') ||
+    lower.includes('numpy') ||
+    lower.includes('pandas') ||
     lower.includes('tf-idf') ||
+    lower.includes('nltk') ||
+    lower.includes('spacy') ||
     lower.includes('qwen') ||
     lower.includes('deepseek') ||
     lower.includes('llm') ||
     lower.includes('face-api') ||
+    lower.includes('nlp') ||
+    lower === 'ai' ||
     lower === 'ml'
   );
 }
@@ -83,29 +93,52 @@ export function isAiTag(tag: string): boolean {
 export const PROFILE = {
   brandMark: 'AT.',
   name: 'Adithya Tanam',
-  headlineRole: 'CSE (AI & ML) & Java Full-Stack Engineer',
+  headlineRole: 'Computer Science Student | AI & ML',
   subheadline:
-    '3rd-year B.Tech CSE (AI & ML) student at IARE, Hyderabad building local-first RAG systems, Spring Boot APIs, and ML pipelines.',
-  location: 'Hyderabad, India',
+    '3rd-year B.Tech Computer Science (AI & ML) student building ML, RAG, and full-stack applications with Python, FastAPI, Spring Boot, and React.',
+  intro:
+    'Built an XGBoost risk model served via FastAPI and a fully local RAG platform with zero external API calls. Seeking ML, AI, and Python developer roles.',
   email: 'adithyatanam76@gmail.com',
   phone: '+91 8328553520',
   githubUrl: 'https://github.com/Adithya-76',
-  linkedinUrl: 'https://www.linkedin.com/in/adithya-tanam-al76/',
+  linkedinUrl: 'https://www.linkedin.com/in/adithya-tanam-al76',
+  resumePath: '/resume.pdf',
   statusBadges: [
-    'Open to SWE & Java Full-Stack Internships',
+    'Seeking ML, AI & Python Developer Roles',
     'Local-First / Air-Gapped AI',
   ],
 } as const;
+
+export const EXPERIENCE: ExperienceItem[] = [
+  {
+    role: 'Machine Learning Intern',
+    company: 'Future Interns',
+    period: 'Mar 2026',
+    badge: 'ML & NLP',
+    highlights: [
+      {
+        title: 'Sales & Demand Forecasting',
+        detail:
+          'Prepared 500K+ UCI Online Retail transactions and built a scikit-learn Linear Regression model with time and seasonality features to forecast monthly revenue (RMSE: £307,857) and project six months ahead.',
+      },
+      {
+        title: 'Resume Screening System',
+        detail:
+          'Built an NLP pipeline (NLTK, spaCy) using TF-IDF and cosine similarity to score and rank resumes against job roles (60% similarity, 40% skill match) and flag skill gaps.',
+      },
+    ],
+  },
+];
 
 export const FLAGSHIP_PROJECTS: ProjectItem[] = [
   {
     id: 'sovereign-workbench',
     title: 'Sovereign Workbench',
-    subtitle: 'Air-Gapped Local AI & RAG Document Workbench',
-    badge: 'Air-Gapped AI',
+    subtitle: 'Privacy-Preserving Agentic AI Platform',
+    badge: 'Local AI & RAG',
     statusLabel: 'Zero External API Calls',
     summary:
-      'Local-first document intelligence workbench running multi-model Ollama orchestration with socket-level network sovereignty verification, heading-aware RAG retrieval, and structured .docx approval note generation.',
+      'Air-gapped local AI and offline RAG workbench routing vision to qwen3.5:4b and reasoning to deepseek-r1 via Ollama, verified by a socket-level sovereignty monitor.',
     techStack: [
       'Python',
       'FastAPI',
@@ -118,14 +151,13 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
       'python-docx',
     ],
     highlights: [
-      'Air-gapped local AI with zero external API calls: routes vision tasks to qwen3.5:4b and deep reasoning to deepseek-r1 via local Ollama.',
-      'Socket-level sovereignty monitor verifies zero outbound connections during inference and retrieval.',
-      'Heading-aware chunking paired with TF-IDF vectorization, cosine similarity ranking, and persistent SQLite storage.',
-      'Interactive live evidence views, step-by-step execution trace logs, and automated .docx approval note export via python-docx.',
+      'Air-Gapped Local AI: Zero external API calls; routes vision to qwen3.5:4b and reasoning to deepseek-r1 via Ollama, verified by a socket-level sovereignty monitor.',
+      'Offline RAG & Agentic Loop: TF-IDF chunking and retrieval with SQLite persistence driving a PLAN → ACT → VERIFY loop.',
+      'Full-Stack & Approval Notes: FastAPI and React/TypeScript app with evidence views, execution tracing, and python-docx approval notes with human sign-off.',
     ],
     architectureNotes: [
-      'Deterministic retrieval pipeline avoids external embedding APIs by combining structural heading boundaries with TF-IDF + cosine similarity.',
-      'Traceable citations map every generated claim back to exact document chunks and line spans.',
+      'Routes multimodal vision tasks to qwen3.5:4b and reasoning to deepseek-r1 locally via Ollama with socket-level sovereignty checks.',
+      'TF-IDF chunking and SQLite persistence drive a traceable PLAN → ACT → VERIFY loop with human-signed .docx exports.',
     ],
     endpointsOrModules: [
       'POST /ingest/document',
@@ -133,56 +165,18 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
       'GET /sovereignty/sockets',
       'POST /export/approval-docx',
     ],
-    // Swap with individual repo URL anytime
     githubUrl: PROFILE.githubUrl,
-    githubLabel: 'GitHub Profile',
+    githubLabel: 'GitHub',
     hasPipelineDiagram: true,
-  },
-  {
-    id: 'lexiscan',
-    title: 'LexiScan',
-    subtitle: 'Enterprise Contract Risk & Clause Analysis Platform',
-    badge: 'Java Full-Stack',
-    statusLabel: 'RBAC & JWT Secured',
-    summary:
-      'Spring Boot and React contract intelligence platform that parses PDF/DOCX agreements, classifies weighted risk clauses, enforces strict tenant ownership, and generates downloadable OpenPDF audit reports.',
-    techStack: [
-      'Java 17',
-      'Spring Boot',
-      'React',
-      'PostgreSQL',
-      'OpenPDF',
-      'JWT',
-      'Docker Compose',
-    ],
-    highlights: [
-      'PDF and DOCX contract ingestion with weighted-keyword clause classification and key entity extraction.',
-      'Deterministic 0–100 risk scoring engine (LOW / MEDIUM / HIGH tiers) with capped score bounds and OpenPDF report generation.',
-      'Stateless JWT authentication, strict 404 ownership checks to prevent IDOR enumeration, and role-gated Admin API.',
-      'Containerized multi-service setup with Docker Compose and production deployment configuration for Render.',
-    ],
-    architectureNotes: [
-      'Returns 404 Not Found rather than 403 Forbidden on unauthorized resource IDs to prevent cross-tenant resource enumeration.',
-      'PostgreSQL relational schema separates parsed clauses, risk weights, and audit metadata for fast queryable history.',
-    ],
-    endpointsOrModules: [
-      'POST /api/auth/login',
-      'POST /api/contracts/analyze',
-      'GET /api/contracts/{id}/report.pdf',
-      'GET /api/admin/audit-logs',
-    ],
-    // Swap with individual repo URL anytime
-    githubUrl: PROFILE.githubUrl,
-    githubLabel: 'GitHub Profile',
   },
   {
     id: 'delivai',
     title: 'DelivAI',
-    subtitle: 'Delivery Risk Classification & Pre-Call Triage Engine',
-    badge: 'ML + Local LLM',
+    subtitle: 'AI-Powered Last-Mile Delivery Failure Predictor',
+    badge: 'Predictive ML & Local LLM',
     statusLabel: '4-Tier XGBoost + Fallback',
     summary:
-      'Hybrid tabular ML and local LLM decision-support system trained on a 20,000-record synthetic logistics dataset to classify delivery failure risk and guide operators through a 3-action pre-call confirmation workflow.',
+      'ML pipeline trained on a 20,000-record synthetic dataset with a 4-tier XGBoost classifier served via FastAPI, paired with Ollama (qwen3:8b) explanations and rule-based fallback.',
     techStack: [
       'FastAPI',
       'XGBoost',
@@ -193,14 +187,13 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
       'Ollama',
     ],
     highlights: [
-      'Trained a 4-tier XGBoost risk classifier on a 20,000-record synthetic delivery dataset.',
-      'Integrates Ollama (qwen3:8b) for natural-language risk explanations with an automatic rule-based fallback for guaranteed uptime.',
-      'Structured 3-action pre-call operator workflow backed by confirmation logging endpoints.',
-      'Interactive analytics dashboard featuring risk tier breakdowns, searchable prediction history, and one-click CSV export.',
+      'ML Pipeline: Generated a 20,000-record synthetic dataset and trained an XGBoost classifier across 4 risk tiers, served via FastAPI.',
+      'Local LLM Workflow: Ollama (qwen3:8b) with rule-based fallback to explain high-risk predictions and suggest 3 actions; REST endpoints to log outcomes and recalculate risk.',
+      'Analytics Dashboard: React and TypeScript dashboard with KPI cards, animated risk gauge, searchable history, and CSV export.',
     ],
     architectureNotes: [
-      'Decouples fast deterministic XGBoost scoring (<50ms) from asynchronous or fallback-protected LLM explanation generation.',
-      'Graceful degradation guarantees operators still receive actionable risk reasons even if the local Ollama daemon is offline.',
+      'Decouples fast deterministic XGBoost scoring across 4 risk tiers from local qwen3:8b explanation generation.',
+      'Rule-based fallback ensures high-risk predictions always receive 3 suggested actions even when Ollama is offline.',
     ],
     endpointsOrModules: [
       'POST /predict/risk',
@@ -208,22 +201,68 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
       'GET /history/search',
       'GET /history/export.csv',
     ],
-    // Swap with individual repo URL anytime
+    githubUrl: 'https://github.com/Adithya-76/last-mile-delivery-predictor',
+    githubLabel: 'GitHub',
+  },
+  {
+    id: 'lexiscan',
+    title: 'LexiScan',
+    subtitle: 'AI-Powered Legal Document Analyzer',
+    badge: 'Backend & NLP',
+    statusLabel: '0–100 Clause Risk Tiering',
+    summary:
+      'Contract parsing and NLP platform that extracts dates, amounts, and parties from PDF/DOCX agreements, scores clauses 0–100 (LOW, MEDIUM, HIGH), and exports OpenPDF reports.',
+    techStack: [
+      'Java 17',
+      'Spring Boot',
+      'React',
+      'PostgreSQL',
+      'OpenPDF',
+      'JWT',
+      'Docker Compose',
+    ],
+    highlights: [
+      'Contract Parsing & NLP: Parses PDF/DOCX contracts into summaries, classifies clauses by weighted keywords, and extracts dates, amounts, and parties.',
+      'Risk Scoring & Reports: 0–100 clause risk tiering (LOW, MEDIUM, HIGH) with capped document scores and downloadable OpenPDF reports.',
+      'Security & Deployment: JWT auth, file validation, admin API for risk rules, Docker Compose and Render deployment.',
+    ],
+    architectureNotes: [
+      'Weighted-keyword NLP classification computes bounded 0–100 clause risk tiers with configurable admin risk rules.',
+      'Stateless JWT authentication, file validation, PostgreSQL persistence, and Docker Compose + Render deployment.',
+    ],
+    endpointsOrModules: [
+      'POST /api/auth/login',
+      'POST /api/contracts/analyze',
+      'GET /api/contracts/{id}/report.pdf',
+      'GET /api/admin/risk-rules',
+    ],
     githubUrl: PROFILE.githubUrl,
-    githubLabel: 'GitHub Profile',
+    githubLabel: 'GitHub',
   },
 ];
 
-export const BONUS_PROJECT: BonusProject = {
-  id: 'moodtune',
-  title: 'MoodTune',
-  badge: 'Bonus / Live Demo',
-  summary:
-    'Client-side emotion-aware music discovery web app using real-time facial expression inference via face-api.js to map detected moods directly to curated listening recommendations.',
-  techStack: ['React', 'Vite', 'face-api.js'],
-  liveDemoUrl: 'https://moodtune-app-self.vercel.app/',
-  githubUrl: PROFILE.githubUrl,
-};
+export const OTHER_WORK: OtherWorkItem[] = [
+  {
+    id: 'cloud-chat',
+    title: 'Cloud-Chat',
+    badge: 'Real-Time Messaging',
+    summary:
+      'Multi-user cloud chat application deployed on Render for real-time messaging across connected clients.',
+    techStack: ['Java', 'WebSockets', 'Render'],
+    liveDemoUrl: 'https://java-chat-kube.onrender.com',
+    linkLabel: 'Open Live App',
+  },
+  {
+    id: 'moodtune',
+    title: 'MoodTune',
+    badge: 'Client-Side CV',
+    summary:
+      'Client-side emotion-aware music discovery web app using real-time facial expression inference via face-api.js to map detected moods to curated listening recommendations.',
+    techStack: ['React', 'Vite', 'face-api.js'],
+    liveDemoUrl: 'https://moodtune-app-self.vercel.app/',
+    linkLabel: 'Open Live Demo',
+  },
+];
 
 export const ARCHITECTURE_DEEP_DIVE: ArchitectureComparison[] = [
   {
@@ -233,25 +272,11 @@ export const ARCHITECTURE_DEEP_DIVE: ArchitectureComparison[] = [
     statusBadge: '100% Local / Offline',
     stackTags: ['qwen3.5:4b', 'deepseek-r1', 'TF-IDF + SQLite'],
     summary:
-      'Separates multimodal ingestion (vision) from multi-step reasoning across local Ollama models while a socket monitor audits network isolation.',
+      'Separates multimodal vision (qwen3.5:4b) from deep reasoning (deepseek-r1) locally via Ollama while a socket monitor audits network isolation.',
     keyGuarantees: [
-      'Zero external API calls or cloud telemetry',
-      'Heading-aware chunking + cosine similarity retrieval',
-      'Verifiable evidence spans & .docx audit artifacts',
-    ],
-  },
-  {
-    id: 'arch-lexiscan',
-    project: 'LexiScan',
-    patternTitle: 'Enterprise RBAC & Document Security',
-    statusBadge: 'Zero-Trust Ownership',
-    stackTags: ['Java 17', 'Spring Boot', 'JWT + PostgreSQL'],
-    summary:
-      'Enforces stateless JWT security and strict per-user ownership boundaries across contract uploads, risk scoring, and PDF report downloads.',
-    keyGuarantees: [
-      '404-on-mismatch ownership checks (anti-IDOR)',
-      'Capped 0–100 deterministic risk tiering',
-      'Docker Compose multi-container isolation',
+      'Zero external API calls verified at socket level',
+      'Offline TF-IDF chunking + SQLite PLAN → ACT → VERIFY loop',
+      'Evidence views, execution tracing & .docx approval notes',
     ],
   },
   {
@@ -261,41 +286,60 @@ export const ARCHITECTURE_DEEP_DIVE: ArchitectureComparison[] = [
     statusBadge: 'Resilient Inference',
     stackTags: ['XGBoost', 'qwen3:8b', 'Rule-Based Fallback'],
     summary:
-      'Pairs a 4-tier XGBoost classifier with local LLM explanation synthesis, falling back seamlessly to deterministic rules when LLM latency spikes.',
+      'Pairs a 4-tier XGBoost classifier trained on 20,000 records with local qwen3:8b explanations and deterministic rule-based fallback.',
     keyGuarantees: [
-      '20k-record trained 4-tier risk classification',
-      'Zero-downtime rule-based explanation fallback',
-      'Audit-logged 3-action pre-call triage & CSV export',
+      '20,000-record 4-tier XGBoost classifier via FastAPI',
+      '3 suggested actions + REST outcome logging',
+      'KPI cards, animated risk gauge & CSV export',
+    ],
+  },
+  {
+    id: 'arch-lexiscan',
+    project: 'LexiScan',
+    patternTitle: 'Contract NLP & Risk Scoring Engine',
+    statusBadge: 'Backend & NLP',
+    stackTags: ['Weighted NLP', 'OpenPDF', 'PostgreSQL + JWT'],
+    summary:
+      'Parses PDF/DOCX contracts into summaries, extracts dates, amounts, and parties, and scores clauses into LOW, MEDIUM, and HIGH tiers.',
+    keyGuarantees: [
+      '0–100 clause risk tiering with capped document scores',
+      'JWT auth, file validation & admin risk rules API',
+      'Docker Compose & Render production deployment',
     ],
   },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    category: 'Languages',
-    items: ['Java 17', 'Python', 'JavaScript', 'TypeScript', 'SQL'],
+    category: 'AI & Data',
+    items: [
+      'scikit-learn',
+      'NumPy',
+      'Pandas',
+      'XGBoost',
+      'Retrieval-Augmented Generation (RAG)',
+      'Ollama',
+      'Local LLM Orchestration',
+      'TF-IDF',
+      'NLTK',
+      'spaCy',
+    ],
   },
   {
     category: 'Backend & Frontend',
     items: [
-      'Spring Boot',
       'FastAPI',
       'REST APIs',
       'React.js',
       'Tailwind CSS',
       'HTML',
       'CSS',
+      'Spring Boot',
     ],
   },
   {
-    category: 'AI & Data',
-    items: [
-      'XGBoost',
-      'RAG',
-      'Ollama',
-      'Local LLM Orchestration',
-      'TF-IDF',
-    ],
+    category: 'Languages',
+    items: ['Python', 'JavaScript', 'TypeScript', 'SQL', 'Java (17)'],
   },
   {
     category: 'Databases & Tools',
@@ -312,40 +356,39 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: 'Core CS',
-    items: ['DSA', 'OOP', 'DBMS', 'OS'],
+    items: [
+      'Data Structures & Algorithms',
+      'Object-Oriented Programming (OOP)',
+      'DBMS',
+      'Operating Systems',
+    ],
   },
 ];
 
 export const EDUCATION_TIMELINE: EducationEntry[] = [
   {
-    institution: 'Institute of Aeronautical Engineering (IARE)',
-    degree: 'B.Tech in Computer Science & Engineering (AI & ML)',
+    institution: 'Institute of Aeronautical Engineering',
+    degree: 'Bachelor of Technology, Computer Science and Engineering (AI & ML)',
     period: 'Aug 2025 – May 2028',
     scoreLabel: 'CGPA: 8.3',
-    location: 'Hyderabad',
+    location: 'Hyderabad, Telangana',
     current: true,
   },
   {
     institution: 'Ellenki College of Engineering and Technology',
-    degree: 'Diploma in Computer Science & Engineering',
+    degree: 'Diploma, Computer Science and Engineering',
     period: 'Aug 2022 – May 2025',
     scoreLabel: 'CGPA: 9.31',
-    location: 'Patancheruvu',
-  },
-  {
-    institution: 'Sunshine School',
-    degree: 'Secondary School Certificate (SSC)',
-    period: 'May 2022',
-    scoreLabel: 'GPA: 9.7',
-    location: 'Utnoor',
+    location: 'Patancheruvu, Telangana',
   },
 ];
 
 export const CERTIFICATIONS: CertificationEntry[] = [
   {
-    name: 'Machine Learning',
-    issuer: 'Future Interns',
-    tag: 'ML',
+    name: 'Artificial Intelligence',
+    issuer: 'Samsung Innovation Campus',
+    period: 'Dec 2025 – Jan 2026',
+    tag: 'AI',
   },
   {
     name: 'SQL Basic',

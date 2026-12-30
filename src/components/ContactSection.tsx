@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+﻿import { useState, type FormEvent } from 'react';
 import { Check, Copy, Eye, Github, Linkedin, Mail, Phone, Send } from 'lucide-react';
 import { PROFILE } from '../data/projects';
 
@@ -37,13 +37,13 @@ export function ContactSection() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-10">
           <p className="font-mono text-xs uppercase tracking-widest text-secondary">
-            06 // Connect
+            07 // Connect
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-primary sm:text-3xl">
             Get in Touch
           </h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-secondary">
-            Available for Software Engineering internships and Java Full-Stack Developer roles. Reach out directly or send a message below.
+            Open to Machine Learning, AI Engineering, Data Science, and Python Developer internships and early-career opportunities. Reach out directly or send a message below.
           </p>
         </div>
 

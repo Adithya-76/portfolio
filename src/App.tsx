@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { ArchitectureSection } from './components/ArchitectureSection';
 import { ContactSection } from './components/ContactSection';
 import { EducationSection } from './components/EducationSection';
+import { ExperienceSection } from './components/ExperienceSection';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ProjectModal } from './components/ProjectModal';
@@ -30,7 +31,7 @@ export function App() {
 
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', isDark ? '#0B0D10' : '#F7F8F5');
+      themeColorMeta.setAttribute('content', isDark ? '#181917' : '#F6F4EF');
     }
   }, [isDark]);
 
@@ -68,6 +69,7 @@ export function App() {
 
       <main>
         <Hero />
+        <ExperienceSection />
         <ProjectsSection onSelectProject={setSelectedProject} />
         <ArchitectureSection />
         <SkillsSection />
@@ -82,7 +84,7 @@ export function App() {
             © {new Date().getFullYear()} {PROFILE.name}. Built with React, TypeScript &amp; Tailwind CSS.
           </p>
           <p className="font-mono">
-            {PROFILE.brandMark} • Hyderabad, India
+            {PROFILE.brandMark}
           </p>
         </div>
       </footer>

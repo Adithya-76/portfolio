@@ -1,4 +1,4 @@
-import { Award, GraduationCap } from 'lucide-react';
+﻿import { Award, GraduationCap } from 'lucide-react';
 import { CERTIFICATIONS, EDUCATION_TIMELINE, isAiTag } from '../data/projects';
 
 export function EducationSection() {
@@ -7,7 +7,7 @@ export function EducationSection() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-10">
           <p className="font-mono text-xs uppercase tracking-widest text-secondary">
-            04 // Academic Background
+            05 // Academic Background
           </p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-primary sm:text-3xl">
             Education &amp; Certifications
@@ -66,7 +66,10 @@ export function EducationSection() {
                 >
                   <div>
                     <h4 className="text-sm font-bold text-primary">{cert.name}</h4>
-                    <p className="mt-0.5 text-xs text-secondary">Issued by {cert.issuer}</p>
+                    <p className="mt-0.5 text-xs text-secondary">
+                      Issued by {cert.issuer}
+                      {cert.period ? ` • ${cert.period}` : ''}
+                    </p>
                   </div>
                   <span
                     className={`rounded border bg-tag px-2.5 py-1 font-mono text-xs font-medium ${
